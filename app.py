@@ -39,7 +39,7 @@ with st.sidebar:
     st.header("Project")
     page = st.radio(
         "Choose a page",
-        ["Home", "Match Predictor", "2026 Simulation", "Rankings", "Model Performance"],
+        ["Home", "2026 Simulation", "Rankings", "Model Performance"],
     )
     st.divider()
     if st.button("Train / Refresh Model"):
@@ -75,37 +75,6 @@ if page == "Home":
     if not known_group_games.empty:
         st.subheader("Upcoming known group fixtures")
         st.dataframe(known_group_games[["date", "match_number", "group", "home_team", "away_team", "stadium"]], use_container_width=True)
-
-elif page == "Match Predictor":
-    st.subheader("Predict A Match")
-    teams = predictor.teams()
-    col1, col2, col3 = st.columns([1, 1, 0.6])
-    home_team = col1.selectbox("Team A", teams, index=teams.index("Argentina") if "Argentina" in teams else 0)
-    away_team = col2.selectbox("Team B", teams, index=teams.index("France") if "France" in teams else min(1, len(teams) - 1))
-    neutral = col3.checkbox("Neutral venue", value=True)
-
-    if home_team == away_team:
-        st.info("Choose two different teams.")
-    else:
-        result = predictor.predict(home_team, away_team, neutral=neutral)
-        winner_text = result["winner"] if result["winner"] != "Draw" else "Draw"
-        st.metric("Predicted Result", winner_text)
-
-        probs = pd.DataFrame(
-            [
-                {"Outcome": home_team, "Probability": result["home_win_probability"]},
-                {"Outcome": "Draw", "Probability": result["draw_probability"]},
-                {"Outcome": away_team, "Probability": result["away_win_probability"]},
-            ]
-        )
-        st.bar_chart(probs.set_index("Outcome"))
-
-        st.subheader("Key Signals")
-        c1, c2, c3, c4 = st.columns(4)
-        c1.metric("Team A rank", int(result["home_rank"]))
-        c2.metric("Team B rank", int(result["away_rank"]))
-        c3.metric("Ranking difference", f"{result['rank_diff']:.0f}")
-        c4.metric("Recent form difference", f"{result['recent_form_diff']:.2f}")
 
 elif page == "2026 Simulation":
     st.subheader("Full Tournament Simulation")
