@@ -1,0 +1,9 @@
+Train rows: 26271
+Test rows: 3445
+Accuracy: 0.5675
+Log loss: 1.0674
+
+class, precision, recall, f1, support
+away_win, 0.496, 0.684, 0.575, 1036
+draw, 0.000, 0.000, 0.000, 795
+home_win, 0.618, 0.772, 0.687, 1614

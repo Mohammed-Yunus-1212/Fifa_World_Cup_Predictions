@@ -1,0 +1,10 @@
+pandas>=2.0
+numpy>=1.24
+streamlit>=1.32
+matplotlib>=3.7
+seaborn>=0.13
+
+# Optional model upgrades after installing a Python version with wheels available:
+# scikit-learn
+# xgboost
+# lightgbm
